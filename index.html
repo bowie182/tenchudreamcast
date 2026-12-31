@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Tenchu: misiones</title>
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; min-height: 100vh; background: #14110f; color: #f2ece4; font: 18px/1.5 system-ui, sans-serif; }
+main { max-width: 32rem; margin: 0 auto; padding: 2rem 1.25rem; }
+h1 { font-size: 1.1rem; margin: 0 0 2rem; color: #d9a47c; }
+h2 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 .5rem; overflow-wrap: anywhere; }
+button { display: block; width: 100%; margin: 1.5rem 0; padding: 1rem; border: 0; border-radius: .5rem; background: #b3261e; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+button:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #d9a47c; outline-offset: 2px; }
+textarea { box-sizing: border-box; width: 100%; margin-top: .75rem; padding: .75rem; border: 1px solid #6b5f56; border-radius: .5rem; background: #221d1a; color: inherit; font: 16px monospace; }
+code { color: #d9a47c; }
+details { margin-top: 2rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Tenchu · Dreamcast</h1>
+<div role="status">
+<h2 id="title"></h2>
+<p id="about"></p>
+</div>
+<button id="download" hidden></button>
+<p id="how" hidden></p>
+<details><summary id="other"></summary><textarea id="codes" rows="5" spellcheck="false" aria-labelledby="other"></textarea></details>
+<noscript>JavaScript</noscript>
+</main>
+<script>
+'use strict'
+// The mission is all in the link, after the #: this page sends nothing to anybody. As tools/qr2sd.py, for whoever scans the codes of the game
+const WORDS = {
+  es: { none: 'Escaneá un QR del juego', noneAbout: 'En el editor de misiones, elegí una misión y apretá Y.', untitled: 'Misión sin título', by: 'Autor: ', some: 'Código leído',
+    left: (n, all, missing) => `Van ${n} de ${all}. Escaneá los que faltan: ${missing}.`, wrong: 'El código no está bien', wrongAbout: 'Volvé a escanearlo.', download: 'Descargar misión',
+    how: 'Copiá el archivo en la carpeta TENCHU de la SD del puerto serie. Aparece en Jugar misión.', other: 'Pegar los códigos a mano' },
+  en: { none: 'Scan a QR code from the game', noneAbout: 'In the mission editor, choose a mission and press Y.', untitled: 'Untitled mission', by: 'Author: ', some: 'Code read',
+    left: (n, all, missing) => `${n} of ${all}. Scan the ones that are missing: ${missing}.`, wrong: 'The code is not right', wrongAbout: 'Scan it again.', download: 'Download mission',
+    how: 'Copy the file to the TENCHU folder of the SD card on the serial port. It appears in Play mission.', other: 'Paste the codes by hand' },
+}
+const language = (navigator.language || '').startsWith('es') ? 'es' : 'en', words = WORDS[language]
+const MISSION = 0x1D3C // bytes
+// The titles that the game gives by itself are in Japanese, and it shows them in the language: THEMES and TEXTS of tools/editor.py
+const PLACES = { 道場: ['DOJO', 'DOJO'], 商人屋敷: ['MERCADER', 'MERCHANT'], 城下町: ['CIUDAD', 'CASTLE TOWN'], 洞窟: ['CUEVA', 'CAVE'], 峠: ['PASO', 'PASS'], 武家屋敷: ['MANSIÓN', 'MANSION'],
+  寺院: ['TEMPLO', 'TEMPLE'], 港: ['PUERTO', 'HARBOR'], 山道: ['MONTAÑA', 'MOUNTAIN'], 城: ['CASTILLO', 'CASTLE'], 闇城: ['C. OSCURO', 'DARK CASTLE'] }
+function titleOf(text) {
+  const [, place] = text.match(/^虎の巻任務\s*(.*)$/) || [], n = language === 'es' ? 0 : 1
+  return place === undefined ? text : `${['MISIÓN', 'MISSION'][n]} ${PLACES[place]?.[n] ?? place}`.trim()
+}
+const at = id => document.getElementById(id)
+
+function parts(text) {
+  return [...text.matchAll(/(?:TENCHU |#)(\d{1,2})\/(\d{1,2})[ /]([0-9A-F]{8})[ /]([0-9A-V]+)/g)]
+    .map(([, part, all, check, data]) => ({ part: +part, all: +all, check, data })).filter(one => one.part >= 1 && one.part <= one.all)
+}
+
+function bytesOf(letters) {
+  const out = []
+  let held = 0, bits = 0
+  for (const letter of letters) {
+    held = (held << 5 | parseInt(letter, 32)) & 0xFFF
+    bits += 5
+    if (bits >= 8) out.push(held >> (bits -= 8) & 255)
+  }
+  return Uint8Array.from(out) // up to 4 bits are left over
+}
+
+function checkOf(bytes) {
+  let check = 2166136261
+  for (const byte of bytes) check = Math.imul(check ^ byte, 16777619)
+  return (check >>> 0).toString(16).toUpperCase().padStart(8, '0')
+}
+
+function unpack(raw) { // as TrialUnpack(), in trial.c
+  const out = []
+  for (let i = 0; i < raw.length;) {
+    const code = raw[i++]
+    if (code < 128) for (let n = code + 1; n > 0 && i < raw.length; n--) out.push(raw[i++])
+    else {
+      const back = raw[i] | raw[i + 1] << 8
+      i += 2
+      if (!(back > 0 && back <= out.length)) return null
+      for (let n = (code & 127) + 3; n > 0; n--) out.push(out[out.length - back])
+    }
+    if (out.length > MISSION) return null
+  }
+  return out.length === MISSION ? Uint8Array.from(out) : null
+}
+
+function vmuFile(raw, mission) { // as SaveFile(), in main.c, and vmu_pkg_build() of KallistiOS
+  const out = new Uint8Array(Math.ceil((640 + raw.length) / 512) * 512), view = new DataView(out.buffer)
+  const put = (from, text, size) => out.set(new TextEncoder().encode(text.padEnd(size)).subarray(0, size), from)
+  put(0, 'TENCHU', 16)
+  put(16, 'QR', 32)
+  out.set(new TextEncoder().encode('TENCHU'), 48)
+  view.setUint16(64, 1, true)
+  view.setUint32(72, raw.length, true)
+  view.setUint16(96, 0xF000, true)
+  view.setUint16(98, 0xFFFF, true)
+  for (let i = 0; i < 1024; i++) {
+    const x = Math.abs(2 * (i % 32) - 31), y = Math.abs(2 * (i >> 5) - 31)
+    if (x * y < 60 && x * x + y * y > 30) out[128 + (i >> 1)] |= i & 1 ? 1 : 16
+  }
+  out.set(raw, 640)
+  let crc = 0
+  for (let i = 0; i < 640 + raw.length; i++) {
+    crc ^= out[i] << 8
+    for (let bit = 0; bit < 8; bit++) crc = (crc << 1 ^ (crc & 0x8000 ? 0x1021 : 0)) & 0xFFFF
+  }
+  view.setUint16(70, crc, true)
+  return { name: `TM${new DataView(mission.buffer).getUint32(0, true).toString(16).padStart(7, '0')}.VMS`, bytes: out }
+}
+
+function textAt(mission, from, size) {
+  const bytes = mission.subarray(from, from + size), end = bytes.indexOf(0)
+  return new TextDecoder('shift_jis').decode(end < 0 ? bytes : bytes.subarray(0, end)).normalize('NFKC').trim()
+}
+
+// Each scan opens the page again, so those of before are kept in the browser
+const kept = { read(check) { try { return JSON.parse(localStorage.getItem('tenchu-' + check)) || {} } catch { return {} } },
+  write(check, all) { try { localStorage.setItem('tenchu-' + check, JSON.stringify(all)) } catch {} },
+  clear(check) { try { localStorage.removeItem('tenchu-' + check) } catch {} } }
+
+let file = null
+function show(title, about, ready) {
+  file = ready || null
+  at('title').textContent = title
+  at('about').textContent = about
+  at('download').hidden = at('how').hidden = !ready
+}
+
+function read(text) {
+  const found = parts(text), last = found.at(-1)
+  if (!last) return show(/(?:TENCHU |#)\S/.test(text) ? words.wrong : words.none, words.noneAbout)
+  const { check, all } = last, have = kept.read(check)
+  for (const one of found) if (one.check === check && one.all === all) have[`${one.part}/${all}`] = one.data
+  const missing = []
+  let letters = ''
+  for (let i = 1; i <= all; i++) {
+    const data = have[`${i}/${all}`]
+    if (typeof data === 'string') letters += data
+    else missing.push(i)
+  }
+  if (missing.length) {
+    kept.write(check, have)
+    return show(words.some, words.left(all - missing.length, all, missing.join(', ')))
+  }
+  const raw = bytesOf(letters), mission = checkOf(raw) === check ? unpack(raw) : null
+  if (!mission) {
+    kept.clear(check)
+    return show(words.wrong, words.wrongAbout)
+  }
+  kept.write(check, have)
+  const author = textAt(mission, 40, 18)
+  show(titleOf(textAt(mission, 8, 32)) || words.untitled, author && words.by + author, vmuFile(raw, mission))
+}
+
+at('download').addEventListener('click', () => {
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([file.bytes], { type: 'application/octet-stream' }))
+  link.download = file.name
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+})
+at('codes').addEventListener('input', event => read(event.target.value))
+addEventListener('hashchange', () => read(location.hash))
+document.documentElement.lang = language
+at('download').textContent = words.download
+at('how').textContent = words.how
+at('other').textContent = words.other
+read(location.hash)
+</script>
+</body>
+</html>
