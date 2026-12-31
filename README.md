@@ -2,10 +2,10 @@
 
 *[English](README.en.md)*
 
-Port de Tenchu a Dreamcast: el código original del juego de PS1 funcionando en la consola, con las diez misiones, Rikimaru y Ayame, el
-entrenamiento, las películas, los finales y el editor de misiones, en seis idiomas.
+Port de Tenchu para Dreamcast: el código original del juego de PS1 funciona en la consola, con las diez misiones, Rikimaru y Ayame, el
+entrenamiento, las películas, los finales y el editor de misiones, todo en seis idiomas.
 
-**Este repositorio no trae nada del juego:** ni el disco, ni imágenes o sonidos sacados de él, ni la carátula, ni sus textos o traducciones.
+**Este repositorio no trae nada del juego:** ni el disco, ni imágenes o sonidos extraídos de él, ni la carátula, ni sus textos o traducciones.
 
 - [Controles](#controles)
 - [Trucos](#trucos)
@@ -19,51 +19,51 @@ entrenamiento, las películas, los finales y el editor de misiones, en seis idio
 
 | Dreamcast | Función |
 |---|---|
-| Palanca | correr hacia donde apunta |
-| L (mantenida) | bloquear los golpes que vienen de frente |
-| R (mantenida) | fijar al enemigo más cercano; si no hay ninguno, mirar alrededor |
-| R + palanca + A | esquivar hacia ese lado |
-| R + A | esquivar hacia atrás |
-| R + palanca abajo + A | saltar hacia atrás |
-| X | atacar; repetido, encadena golpes |
-| A | saltar; contra una pared, rebotar |
-| A, y A en el aire con la palanca adelante | segundo salto, con voltereta |
-| B | agacharse |
-| Y | usar el objeto elegido, también el gancho; los que se lanzan se apuntan manteniéndolo |
-| Cruceta arriba | centrar la cámara |
-| Cruceta abajo (mantenida) | mapa |
-| Cruceta izquierda / derecha | cambiar de objeto |
-| Start | pausa; ahí, Y + Start abandona la misión |
+| PALANCA | Correr hacia donde apunta |
+| L (mantenida) | Bloquear los golpes que vienen de frente |
+| R (mantenida) | Fijar al enemigo más cercano; si no hay ninguno, mirar alrededor |
+| R + PALANCA + A | Esquivar hacia ese lado |
+| R + A | Esquivar hacia atrás |
+| R + PALANCA ABAJO + A | Saltar hacia atrás |
+| X | Atacar; al repetirlo se encadenan golpes |
+| A | Saltar; contra una pared, rebotar en ella |
+| A, y otra vez A en el aire con la PALANCA ADELANTE | Dar un segundo salto, con voltereta |
+| B | Agacharse |
+| Y | Usar el objeto elegido, incluido el gancho; los que se lanzan se apuntan manteniendo el botón |
+| CRUCETA ARRIBA | Centrar la cámara |
+| CRUCETA ABAJO (mantenida) | Ver el mapa |
+| CRUCETA IZQUIERDA / DERECHA | Cambiar de objeto |
+| START | Pausar; durante la pausa, Y + START abandona la misión |
 
-Con un enemigo fijado, el personaje lo mira siempre y se mueve a su alrededor, y retroceder también bloquea.
+Con un enemigo fijado, el personaje siempre lo mira y se mueve a su alrededor; al retroceder también bloquea.
 
 Combinaciones:
 
 | Movimiento | Botones |
 |---|---|
-| Rodar | B mantenido, y dos toques de una dirección |
-| Voltereta | abajo, arriba, A (con la cruceta) |
-| Estocada | arriba, soltar, arriba + X |
+| Rodar | B mantenido y dos toques en una dirección |
+| Voltereta | ABAJO, ARRIBA, A (con la CRUCETA) |
+| Estocada | ARRIBA, soltar, ARRIBA + X |
 | Ataque en picada | X en el aire |
-| Esquivar sin R | dos toques de la palanca hacia el mismo lado |
+| Esquivar sin R | Dos toques de la PALANCA hacia el mismo lado |
 
-En los menús, A acepta y B vuelve. Start salta las escenas, las películas y la explicación de la misión.
+En los menús, A acepta y B vuelve. START salta las escenas, las películas y la explicación de la misión.
 
 ## Trucos
 
-- **Invencibilidad**: L + R + Start la enciende y la apaga. Los golpes empujan pero no quitan vida; caer al vacío sigue matando.
-- Funcionan los códigos secretos del juego original, menos el menú de sus autores.
+- **Invencibilidad**: L + R + START la activa y la desactiva. Los golpes empujan, pero no quitan vida; caer al vacío sigue matando.
+- Funcionan los códigos secretos del juego original, excepto el menú de sus autores.
 
 ## Opciones
 
 - **Control**: ANALÓGICO, o TANQUE, como en la PS1: izquierda y derecha giran, arriba corre y abajo retrocede.
-- **Cámara**: NORMAL, o SEGUIMIENTO, que se pone sola detrás del personaje.
+- **Cámara**: NORMAL, o SEGUIMIENTO, que se coloca sola detrás del personaje.
 - **Cámara vertical**: INVERTIDA o NORMAL.
 - **Idioma de los textos**: español, inglés, japonés, francés, italiano o portugués.
 - **Idioma de las voces**: japonés, inglés, francés o italiano, en cualquier combinación con los textos.
-- **Dificultad, sonido, volumen, música y récords**: las del juego original.
+- **Dificultad, sonido, volumen, música y récords**: iguales que en el juego original.
 - **Vibración**: con el Jump Pack.
-- **Memory card**: guarda y carga la partida en la VMU. Con el autoguardado, que empieza encendido, se guarda al terminar cada misión.
+- **Memory card**: guarda y carga la partida en la VMU. Con el autoguardado, que viene activado, se guarda al terminar cada misión.
 
 Durante la partida, la pantalla de la VMU muestra un mapa de lo que hay alrededor del personaje.
 
@@ -82,45 +82,45 @@ Durante la partida, la pantalla de la VMU muestra un mapa de lo que hay alrededo
 
 ## Editor de misiones
 
-EDITOR, en el título, es el de la edición japonesa del juego: trae 16 misiones para jugar, y permite crear, probar y guardar las propias.
-Start abre las órdenes (misión, terreno, personajes, patrullas, probar, guardar, salir).
+La opción EDITOR de la pantalla de título abre el editor de la edición japonesa del juego. Trae 16 misiones para jugar y permite crear, probar
+y guardar misiones propias. START abre las órdenes (misión, terreno, personajes, patrullas, probar, guardar, salir).
 
 | Mando | Terreno | Personajes | Patrullas |
 |---|---|---|---|
-| A | poner | poner | elegir; dar un paso, o esperar |
-| B | borrar | quitar | un paso atrás |
-| X | girar | | |
-| Y (mantenida) | ver en 3D | ver en 3D | ver en 3D |
-| L / R | otra pieza | otra clase de personaje | ir a otro personaje |
-| Start | órdenes | órdenes | terminar la ronda, u órdenes |
+| A | Poner | Poner | Elegir; dar un paso o esperar |
+| B | Borrar | Quitar | Volver un paso atrás |
+| X | Girar | | |
+| Y (mantenida) | Ver en 3D | Ver en 3D | Ver en 3D |
+| L / R | Otra pieza | Otra clase de personaje | Ir a otro personaje |
+| START | Órdenes | Órdenes | Terminar la ronda u órdenes |
 
-Donde se borra el suelo queda un vacío que no se pisa; para que alguien caiga está la pieza FOSO. En la lista de EDITAR MISIÓN, Y borra la
-elegida, después de preguntar.
+Donde se borra el suelo queda un vacío que no se puede pisar; para que alguien caiga, usá la pieza FOSO. En la lista de EDITAR MISIÓN, Y borra la
+elegida, después de pedir confirmación.
 
-También se puede usar con teclado y mouse:
+El editor también se puede usar con teclado y mouse:
 
 | Mando | Teclado | Mouse |
 |---|---|---|
-| Palanca | flechas | mover |
-| A | Enter o espacio | botón izquierdo |
-| B | Retroceso o Supr | botón derecho |
+| PALANCA | FLECHAS | MOVER |
+| A | ENTER O ESPACIO | BOTÓN IZQUIERDO |
+| B | RETROCESO O SUPR | BOTÓN DERECHO |
 | X | R | |
 | Y | V | |
-| L / R | Q / E, o Re Pág / Av Pág | rueda |
-| Start | Esc | botón del medio o lateral |
+| L / R | Q / E, O RE PÁG / AV PÁG | RUEDA |
+| START | ESC | BOTÓN DEL MEDIO O LATERAL |
 
 ### Compartir una misión
 
-- **Por VMU**: cada misión es un archivo aparte, de 4 o 5 bloques. Se copia con el menú de archivos de la consola, o se conecta esa VMU.
+- **Por VMU**: cada misión es un archivo aparte, de 4 o 5 bloques. Se puede copiar con el menú de archivos de la consola o conectar esa VMU.
 - **Por códigos QR**: en la pantalla que muestra la misión antes de jugarla, Y la convierte en códigos. Se leen con el teléfono, que abre
   [la página del port](https://bowie182.github.io/tenchudreamcast/), junta los códigos y da el archivo para la tarjeta SD. La misión no se
   manda a ningún servidor.
 - **Por tarjeta SD**: el archivo va en la carpeta `TENCHU` de una tarjeta FAT16 o FAT32, en un **lector conectado al puerto serie**. La SD del
-  GDEMU no sirve: el juego no puede leerla. Hace falta también una VMU.
+  GDEMU no sirve: el juego no puede leerla. También hace falta una VMU.
 
 ## Compilar
 
-Lo que hay en este repositorio **no alcanza** para armar la imagen. Hace falta además:
+Lo que hay en este repositorio **no alcanza** para armar la imagen. También hacen falta:
 
 - el disco original japonés del juego (SLPS-01901), en una imagen propia;
 - los archivos con los textos y la carátula, que no se publican: `tools/languages.py`, `tools/portuguese.py`, `tools/editor.py` y
