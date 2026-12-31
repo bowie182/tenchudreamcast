@@ -19,6 +19,7 @@ training, the movies, the endings and the mission editor, all in six languages.
   attacks from the front and dodges in any direction.
 - **Map on the VMU**: while playing, its screen shows what is around the character.
 - **Mission editor with QR codes**: missions made in the editor can be [shared by QR code](#sharing-a-mission), read with a phone.
+- **Keyboard and mouse in the editor**: the mission editor works with a keyboard and mouse, as well as the controller.
 - **Control**: ANALOG, or TANK, as on the PS1: left and right turn, up runs and down steps back.
 - **Camera**: NORMAL, or FOLLOW, which goes behind the character by itself.
 - **Vertical camera**: INVERTED or NORMAL.
@@ -44,31 +45,7 @@ training, the movies, the endings and the mission editor, all in six languages.
 ## Mission editor
 
 The EDITOR option on the title screen opens the editor from the Japanese edition. It has 16 missions to play and lets you create, test and save
-your own. START opens the command menu (mission, terrain, characters, patrols, test, save, exit).
-
-| Controller | Terrain | Characters | Patrols |
-|---|---|---|---|
-| A | Place | Place | Select; take a step or wait |
-| B | Erase | Remove | Go one step back |
-| X | Rotate | | |
-| Y (held) | See it in 3D | See it in 3D | See it in 3D |
-| L / R | Another piece | Another kind of character | Go to another character |
-| START | Command menu | Command menu | End the route, or command menu |
-
-Erased ground leaves a void that cannot be stepped on; use the PIT piece if you want someone to fall. In the list of missions to edit, Y deletes the
-selected one after asking for confirmation.
-
-The editor also works with a keyboard and mouse:
-
-| Controller | Keyboard | Mouse |
-|---|---|---|
-| STICK | ARROWS | MOVE |
-| A | ENTER OR SPACE | LEFT BUTTON |
-| B | BACKSPACE OR DELETE | RIGHT BUTTON |
-| X | R | |
-| Y | V | |
-| L / R | Q / E, OR PAGE UP / PAGE DOWN | WHEEL |
-| START | ESC | MIDDLE OR SIDE BUTTON |
+your own. You can edit the terrain, the characters and their patrols.
 
 ### Sharing a mission
 
