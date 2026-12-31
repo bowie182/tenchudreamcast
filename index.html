@@ -16,6 +16,11 @@ button:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3
 textarea { box-sizing: border-box; width: 100%; margin-top: .75rem; padding: .75rem; border: 1px solid #6b5f56; border-radius: .5rem; background: #221d1a; color: inherit; font: 16px monospace; }
 code { color: #d9a47c; }
 details { margin-top: 2rem; }
+#how { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #6b5f56; }
+#how h2 { font-size: 1.3rem; }
+h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; color: #d9a47c; }
+ol { margin: 0; padding-left: 1.5rem; }
+li { margin: .4rem 0; }
 </style>
 </head>
 <body>
@@ -26,7 +31,7 @@ details { margin-top: 2rem; }
 <p id="about"></p>
 </div>
 <button id="download" hidden></button>
-<p id="how" hidden></p>
+<section id="how"></section>
 <details><summary id="other"></summary><textarea id="codes" rows="5" spellcheck="false" aria-labelledby="other"></textarea></details>
 <noscript>JavaScript</noscript>
 </main>
@@ -36,10 +41,20 @@ details { margin-top: 2rem; }
 const WORDS = {
   es: { none: 'Escaneá un QR del juego', noneAbout: 'En el editor de misiones, elegí una misión y apretá Y.', untitled: 'Misión sin título', by: 'Autor: ', some: 'Código leído',
     left: (n, all, missing) => `Van ${n} de ${all}. Escaneá los que faltan: ${missing}.`, wrong: 'El código no está bien', wrongAbout: 'Volvé a escanearlo.', download: 'Descargar misión',
-    how: 'Copiá el archivo en la carpeta TENCHU de la SD del puerto serie. Aparece en Jugar misión.', other: 'Pegar los códigos a mano' },
+    howTitle: 'Cómo agregar la misión al juego', howAbout: 'Usá una de estas dos formas:',
+    ways: [
+      ['Con la SD del puerto serie', ['En la raíz de la SD, creá la carpeta TENCHU si no existe.', 'Copiá ahí el archivo {file}, sin cambiarle el nombre.', 'Poné la SD en el adaptador del puerto serie, con la consola apagada. Dejá también una VMU conectada.']],
+      ['Con la VMU', ['Copiá el archivo {file} en una SD, sin cambiarle el nombre.', 'En la consola, abrí DreamExplorer o el VMU Manager de DreamShell.', 'Copiá el archivo de la SD a la VMU.']],
+    ],
+    howEnd: 'Después abrí el juego, entrá en Editor y elegí Jugar misión: la misión aparece en la lista.', other: 'Pegar los códigos a mano' },
   en: { none: 'Scan a QR code from the game', noneAbout: 'In the mission editor, choose a mission and press Y.', untitled: 'Untitled mission', by: 'Author: ', some: 'Code read',
     left: (n, all, missing) => `${n} of ${all}. Scan the ones that are missing: ${missing}.`, wrong: 'The code is not right', wrongAbout: 'Scan it again.', download: 'Download mission',
-    how: 'Copy the file to the TENCHU folder of the SD card on the serial port. It appears in Play mission.', other: 'Paste the codes by hand' },
+    howTitle: 'How to add the mission to the game', howAbout: 'Use one of these two ways:',
+    ways: [
+      ['With the SD card on the serial port', ['In the root of the SD card, create the folder TENCHU if it is not there.', 'Copy the file {file} into it, without renaming it.', 'Put the SD card in the serial port adapter, with the console off. Leave a VMU connected too.']],
+      ['With the VMU', ['Copy the file {file} to an SD card, without renaming it.', 'On the console, open DreamExplorer or the VMU Manager of DreamShell.', 'Copy the file from the SD card to the VMU.']],
+    ],
+    howEnd: 'Then start the game, open Editor and choose Play mission: the mission is in the list.', other: 'Paste the codes by hand' },
 }
 const language = (navigator.language || '').startsWith('es') ? 'es' : 'en', words = WORDS[language]
 const MISSION = 0x1D3C // bytes
@@ -124,12 +139,34 @@ const kept = { read(check) { try { return JSON.parse(localStorage.getItem('tench
   write(check, all) { try { localStorage.setItem('tenchu-' + check, JSON.stringify(all)) } catch {} },
   clear(check) { try { localStorage.removeItem('tenchu-' + check) } catch {} } }
 
+function showHow(name) {
+  const add = (to, tag, text) => {
+    const made = to.appendChild(document.createElement(tag))
+    text.split(/(\{file\})/).forEach(piece => {
+      if (piece !== '{file}') return made.append(piece)
+      made.appendChild(document.createElement('code')).textContent = name
+    })
+    return made
+  }
+  const how = at('how')
+  how.replaceChildren()
+  add(how, 'h2', words.howTitle)
+  add(how, 'p', words.howAbout)
+  words.ways.forEach(([title, steps], i) => {
+    add(how, 'h3', `${i + 1}. ${title}`)
+    const list = add(how, 'ol', '')
+    for (const step of steps) add(list, 'li', step)
+  })
+  add(how, 'p', words.howEnd)
+}
+
 let file = null
 function show(title, about, ready) {
   file = ready || null
   at('title').textContent = title
   at('about').textContent = about
-  at('download').hidden = at('how').hidden = !ready
+  at('download').hidden = !ready
+  showHow(ready ? ready.name : 'TM*.VMS')
 }
 
 function read(text) {
@@ -169,7 +206,6 @@ at('codes').addEventListener('input', event => read(event.target.value))
 addEventListener('hashchange', () => read(location.hash))
 document.documentElement.lang = language
 at('download').textContent = words.download
-at('how').textContent = words.how
 at('other').textContent = words.other
 read(location.hash)
 </script>
