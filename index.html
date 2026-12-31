@@ -40,12 +40,13 @@ li { margin: .4rem 0; }
 // The mission is all in the link, after the #: this page sends nothing to anybody. As tools/qr2sd.py, for whoever scans the codes of the game
 const WORDS = {
   es: { none: 'Escaneá un QR del juego', noneAbout: 'En el editor de misiones, elegí una misión y apretá Y.', untitled: 'Misión sin título', by: 'Autor: ', some: 'Código leído',
-    left: (n, all, missing) => `Van ${n} de ${all}. Escaneá los que faltan: ${missing}.`, wrong: 'El código no está bien', wrongAbout: 'Volvé a escanearlo.', download: 'Descargar misión',
+    left: (n, all, missing) => `Van ${n} de ${all}. Escaneá los que faltan: ${missing}.`, wrong: 'El código no es correcto', wrongAbout: 'Volvé a escanearlo.', download: 'Descargar misión',
     howTitle: 'Cómo agregar la misión al juego', howAbout: 'Usá una de estas dos formas:',
     ways: [
       ['Con la SD del puerto serie', ['En la raíz de la SD, creá la carpeta TENCHU si no existe.', 'Copiá ahí el archivo {file}, sin cambiarle el nombre.', 'Poné la SD en el adaptador del puerto serie, con la consola apagada. Dejá también una VMU conectada.']],
       ['Con la VMU', ['Copiá el archivo {file} en una SD, sin cambiarle el nombre.', 'En la consola, abrí DreamExplorer o el VMU Manager de DreamShell.', 'Copiá el archivo de la SD a la VMU.']],
     ],
+    howNote: 'Usá la SD del puerto serie para una sola cosa: correr el juego o importar misiones. Las dos a la vez pueden colgarlo. En la SD queda una copia de la misión.',
     howEnd: 'Después abrí el juego, entrá en Editor y elegí Jugar misión: la misión aparece en la lista.', other: 'Pegar los códigos a mano' },
   en: { none: 'Scan a QR code from the game', noneAbout: 'In the mission editor, choose a mission and press Y.', untitled: 'Untitled mission', by: 'Author: ', some: 'Code read',
     left: (n, all, missing) => `${n} of ${all}. Scan the ones that are missing: ${missing}.`, wrong: 'The code is not right', wrongAbout: 'Scan it again.', download: 'Download mission',
@@ -54,6 +55,7 @@ const WORDS = {
       ['With the SD card on the serial port', ['In the root of the SD card, create the folder TENCHU if it is not there.', 'Copy the file {file} into it, without renaming it.', 'Put the SD card in the serial port adapter, with the console off. Leave a VMU connected too.']],
       ['With the VMU', ['Copy the file {file} to an SD card, without renaming it.', 'On the console, open DreamExplorer or the VMU Manager of DreamShell.', 'Copy the file from the SD card to the VMU.']],
     ],
+    howNote: 'Use the SD card on the serial port for one thing only: running the game or importing missions. Doing both can freeze it. A copy of the mission stays on the SD card.',
     howEnd: 'Then start the game, open Editor and choose Play mission: the mission is in the list.', other: 'Paste the codes by hand' },
 }
 const language = (navigator.language || '').startsWith('es') ? 'es' : 'en', words = WORDS[language]
@@ -157,6 +159,7 @@ function showHow(name) {
     const list = add(how, 'ol', '')
     for (const step of steps) add(list, 'li', step)
   })
+  add(how, 'p', words.howNote)
   add(how, 'p', words.howEnd)
 }
 
