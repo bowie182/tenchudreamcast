@@ -2,7 +2,7 @@
 
 *[English](README.en.md)*
 
-Port de Tenchu para Dreamcast: el código original del juego de PS1 funciona en la consola, con las diez misiones, Rikimaru y Ayame, el
+Port de Tenchu para Dreamcast: el código original del juego de PS1 funciona en la consola, con las diez misiones, el
 entrenamiento, las películas, los finales y el editor de misiones, todo en seis idiomas.
 
 **Este repositorio no trae nada del juego:** ni el disco, ni imágenes o sonidos extraídos de él, ni la carátula, ni sus textos o traducciones.

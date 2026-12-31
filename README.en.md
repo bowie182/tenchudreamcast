@@ -2,7 +2,7 @@
 
 *[Español](README.md)*
 
-A port of Tenchu to the Dreamcast: the original PS1 game code runs on the console, with its ten missions, Rikimaru and Ayame, the
+A port of Tenchu to the Dreamcast: the original PS1 game code runs on the console, with its ten missions, the
 training, the movies, the endings and the mission editor, all in six languages.
 
 **This repository contains nothing from the game:** no disc, no images or sounds taken from it, no cover art, and none of its text or translations.
