@@ -8,6 +8,7 @@ entrenamiento, las películas, los finales y el editor de misiones, todo en seis
 **Este repositorio no trae nada del juego:** ni el disco, ni imágenes o sonidos extraídos de él, ni la carátula, ni sus textos o traducciones.
 
 - [Características](#características)
+- [Trucos](#trucos)
 - [Misiones](#misiones)
 - [Editor de misiones](#editor-de-misiones)
 - [Compilar](#compilar)
@@ -29,6 +30,22 @@ entrenamiento, las películas, los finales y el editor de misiones, todo en seis
 - **Dificultad, sonido, volumen, música y récords**: iguales que en el juego original.
 - **Vibración**: con el Jump Pack.
 - **Memory card**: guarda y carga la partida en la VMU. Con el autoguardado, que viene activado, se guarda al terminar cada misión.
+
+## Trucos
+
+Son los códigos del juego original, excepto la invencibilidad, que es de este port. Si hay un botón para mantener, se mantiene durante toda
+la secuencia; las direcciones van con la CRUCETA.
+
+| Dónde | Truco | Mantener | Secuencia |
+|---|---|---|---|
+| Selección de misión | Abrir todas las misiones | Y | L, R, ←, ↓, →, ↑ |
+| Selección de misión | Abrir todas las distribuciones de enemigos | X | L, R, →, ↓, ←, ↑ |
+| Selección de objetos | Llevar 30 objetos en vez de 15 | Y | L, R, ↑, →, ↓, ← |
+| Selección de objetos | Sumar uno a cada objeto, hasta su tope | Y | L, R, ↑, ↓, →, ← |
+| Selección de objetos | Desbloquear los objetos especiales, incluida la armadura | X | L, R, ←, ↓, →, ↑ |
+| Selección de objetos | Otro aspecto de la armadura de Ayame; hay que tener la armadura | — | L, R, ↓, ↑, ←, → |
+| Pausa | Recuperar toda la vida | — | L, R, →, ↓, ←, ↑ |
+| Durante la partida | Activar o desactivar la invencibilidad; caer al vacío sigue matando | L + R | START |
 
 ## Misiones
 

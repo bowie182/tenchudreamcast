@@ -8,6 +8,7 @@ training, the movies, the endings and the mission editor, all in six languages.
 **This repository contains nothing from the game:** no disc, no images or sounds taken from it, no cover art, and none of its text or translations.
 
 - [Features](#features)
+- [Cheats](#cheats)
 - [Missions](#missions)
 - [Mission editor](#mission-editor)
 - [Building](#building)
@@ -28,6 +29,22 @@ training, the movies, the endings and the mission editor, all in six languages.
 - **Difficulty, sound, volume, music and records**: same as in the original game.
 - **Vibration**: with the Jump Pack.
 - **Memory card**: saves and loads the game on the VMU. Autosave is on by default and saves after each mission.
+
+## Cheats
+
+These are the codes of the original game, except for invincibility, which belongs to this port. If there is a button to hold, keep it held for
+the whole sequence; the directions are on the D-PAD.
+
+| Where | Cheat | Hold | Sequence |
+|---|---|---|---|
+| Mission selection | Unlock all the missions | Y | L, R, ←, ↓, →, ↑ |
+| Mission selection | Unlock all the enemy layouts | X | L, R, →, ↓, ←, ↑ |
+| Item selection | Carry 30 items instead of 15 | Y | L, R, ↑, →, ↓, ← |
+| Item selection | Add one of each item, up to its limit | Y | L, R, ↑, ↓, →, ← |
+| Item selection | Unlock the special items, including the armour | X | L, R, ←, ↓, →, ↑ |
+| Item selection | Another look for Ayame's armour; you need to have the armour | — | L, R, ↓, ↑, ←, → |
+| Pause | Restore all your health | — | L, R, →, ↓, ←, ↑ |
+| While playing | Turn invincibility on or off; falling into the void still kills | L + R | START |
 
 ## Missions
 
