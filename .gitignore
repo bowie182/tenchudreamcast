@@ -1,0 +1,12 @@
+# build/ holds data extracted from the retail disc: never commit it
+/build/
+__pycache__/
+
+# The texts of the game, and its cover: they are of its owners
+/TRADUCCIONES_*
+/tools/languages.py
+/tools/portuguese.py
+/tools/editor.py
+/disc/0GDTEX.PVR
+*.cdi
+*.VMS

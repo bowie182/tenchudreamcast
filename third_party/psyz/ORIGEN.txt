@@ -1,0 +1,17 @@
+Copia de PsyZ (MIT) con el backend de Dreamcast sin commitear
+Fecha: 2026-12-24
+7be68d526906baf6857bb3b0d2d9fe151818a7e5
+Cambios desde entonces: SeAutoPan() en libsnd.c; en dc_gpu.c, el sonido y los FPS se cambian con
+L+R+A y L+R+X, porque X+A y X+B son jugadas de Tenchu.
+START ya no imprime su traza por el puerto serie salvo con DC_GPU_STATS: Tenchu lo usa para jugar.
+dc_overlay.c: sin las cifras de referencia, que eran de otro juego; solo muestra lo medido.
+Psyz_DcAudioOn() en dc_audio.c: dc_gpu.c ya no supone que el sonido empieza apagado, y no anota como AOFF lo medido con sonido.
+dc_trigger.h, nuevo: L y R cuentan apenas se mueven, al apretar y al soltar, y no al pasar de 128. Lo usan dc_input.c y los atajos de dc_gpu.c.
+dc_gpu.c: sin la franja de diagnóstico de abajo (contador de cuadros, estado y color al pulsar un botón): la imagen ocupa las 480 líneas.
+Los FPS y la room son texto blanco (DcOverlay_Counter() en dc_overlay.c). Psyz_DcDebugColor() con un color cubre toda la pantalla: es el error fatal.
+Psyz_DcSetHud() ya no está. atlas_check(): repasa en cada cuadro algunas texturas en uso y rehace las que estén dañadas; L+R+Y dice cuántas.
+dc_gpu.c: lo semitransparente se decide por texel (el bit 15, STP), como en la PS1, y no por primitiva: texel_kinds() mira qué hay en la parte usada de la textura,
+y lo que tiene de las dos clases se dibuja en dos pasadas, primero los texels sólidos (prims_place(), prims_emit()).
+libgte_sw_sqrt.c: SquareRoot0() de un número que desbordó (distancias de más de 46340) da la raíz real, y no una cualquiera con un aviso por el puerto serie, que frenaba el juego.
+dc_gpu.c: comando propio 0x1C (depth_command()): dice a qué distancia están las esquinas de la primitiva que sigue y si es del escenario. El escenario sólido va primero y deja su
+profundidad, y el resto se compara con ella punto por punto: con la tabla de orden de la PS1, los personajes se veían a través de paredes y techos.
