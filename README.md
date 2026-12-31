@@ -7,55 +7,19 @@ entrenamiento, las películas, los finales y el editor de misiones, todo en seis
 
 **Este repositorio no trae nada del juego:** ni el disco, ni imágenes o sonidos extraídos de él, ni la carátula, ni sus textos o traducciones.
 
-- [Controles](#controles)
-- [Trucos](#trucos)
-- [Opciones](#opciones)
+- [Características](#características)
 - [Misiones](#misiones)
 - [Editor de misiones](#editor-de-misiones)
 - [Compilar](#compilar)
 - [Notas técnicas](docs/TECNICO.md)
 
-## Controles
+## Características
 
-| Dreamcast | Función |
-|---|---|
-| PALANCA | Correr hacia donde apunta |
-| L (mantenida) | Bloquear los golpes que vienen de frente |
-| R (mantenida) | Fijar al enemigo más cercano; si no hay ninguno, mirar alrededor |
-| R + PALANCA + A | Esquivar hacia ese lado |
-| R + A | Esquivar hacia atrás |
-| R + PALANCA ABAJO + A | Saltar hacia atrás |
-| X | Atacar; al repetirlo se encadenan golpes |
-| A | Saltar; contra una pared, rebotar en ella |
-| A, y otra vez A en el aire con la PALANCA ADELANTE | Dar un segundo salto, con voltereta |
-| B | Agacharse |
-| Y | Usar el objeto elegido, incluido el gancho; los que se lanzan se apuntan manteniendo el botón |
-| CRUCETA ARRIBA | Centrar la cámara |
-| CRUCETA ABAJO (mantenida) | Ver el mapa |
-| CRUCETA IZQUIERDA / DERECHA | Cambiar de objeto |
-| START | Pausar; durante la pausa, Y + START abandona la misión |
-
-Con un enemigo fijado, el personaje siempre lo mira y se mueve a su alrededor; al retroceder también bloquea.
-
-Combinaciones:
-
-| Movimiento | Botones |
-|---|---|
-| Rodar | B mantenido y dos toques en una dirección |
-| Voltereta | ABAJO, ARRIBA, A (con la CRUCETA) |
-| Estocada | ARRIBA, soltar, ARRIBA + X |
-| Ataque en picada | X en el aire |
-| Esquivar sin R | Dos toques de la PALANCA hacia el mismo lado |
-
-En los menús, A acepta y B vuelve. START salta las escenas, las películas y la explicación de la misión.
-
-## Trucos
-
-- **Invencibilidad**: L + R + START la activa y la desactiva. Los golpes empujan, pero no quitan vida; caer al vacío sigue matando.
-- Funcionan los códigos secretos del juego original, excepto el menú de sus autores.
-
-## Opciones
-
+- **Nuevo combate, inspirado en Tenchu 3**: con R se fija a un enemigo; el personaje siempre lo mira, se mueve a su alrededor, bloquea los
+  golpes de frente y esquiva hacia cualquier lado.
+- **Mapa en la VMU**: durante la partida, su pantalla muestra lo que hay alrededor del personaje.
+- **Editor de misiones con códigos QR**: las misiones creadas en el editor se pueden [compartir por QR](#compartir-una-misión), leyéndolos con el
+  teléfono.
 - **Control**: ANALÓGICO, o TANQUE, como en la PS1: izquierda y derecha giran, arriba corre y abajo retrocede.
 - **Cámara**: NORMAL, o SEGUIMIENTO, que se coloca sola detrás del personaje.
 - **Cámara vertical**: INVERTIDA o NORMAL.
@@ -64,8 +28,6 @@ En los menús, A acepta y B vuelve. START salta las escenas, las películas y la
 - **Dificultad, sonido, volumen, música y récords**: iguales que en el juego original.
 - **Vibración**: con el Jump Pack.
 - **Memory card**: guarda y carga la partida en la VMU. Con el autoguardado, que viene activado, se guarda al terminar cada misión.
-
-Durante la partida, la pantalla de la VMU muestra un mapa de lo que hay alrededor del personaje.
 
 ## Misiones
 

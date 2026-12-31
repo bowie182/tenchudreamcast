@@ -7,55 +7,18 @@ training, the movies, the endings and the mission editor, all in six languages.
 
 **This repository contains nothing from the game:** no disc, no images or sounds taken from it, no cover art, and none of its text or translations.
 
-- [Controls](#controls)
-- [Cheats](#cheats)
-- [Options](#options)
+- [Features](#features)
 - [Missions](#missions)
 - [Mission editor](#mission-editor)
 - [Building](#building)
 - [Technical notes, in Spanish](docs/TECNICO.md)
 
-## Controls
+## Features
 
-| Dreamcast | What it does |
-|---|---|
-| STICK | Run to where it points |
-| L (held) | Block attacks from the front |
-| R (held) | Lock on to the nearest enemy; with none in sight, look around |
-| R + STICK + A | Dodge to that side |
-| R + A | Dodge backwards |
-| R + STICK DOWN + A | Jump backwards |
-| X | Attack; press repeatedly to chain attacks |
-| A | Jump; against a wall, jump off it |
-| A, then A again in the air with the STICK FORWARD | Do a second jump, with a somersault |
-| B | Crouch |
-| Y | Use the selected item, including the grappling hook; hold to aim throwable items |
-| D-PAD UP | Centre the camera |
-| D-PAD DOWN (held) | Show the map |
-| D-PAD LEFT / RIGHT | Change item |
-| START | Pause; while paused, Y + START abandons the mission |
-
-With an enemy locked, the character always faces that enemy and moves around them; stepping back also blocks.
-
-Combinations:
-
-| Move | Buttons |
-|---|---|
-| Roll | Hold B and tap a direction twice |
-| Somersault | DOWN, UP, A (on the D-PAD) |
-| Lunge | UP, release, UP + X |
-| Diving attack | X in the air |
-| Dodge without R | Tap the STICK twice in the same direction |
-
-In the menus, A accepts and B goes back. START skips cutscenes, movies and the briefing.
-
-## Cheats
-
-- **Invincibility**: L + R + START turns it on and off. Hits push you back but do no damage; falling into the void still kills.
-- The secret codes of the original game work, except for the developers' menu.
-
-## Options
-
+- **New combat, inspired by Tenchu 3**: R locks on to an enemy; the character always faces that enemy, moves around them, blocks
+  attacks from the front and dodges in any direction.
+- **Map on the VMU**: while playing, its screen shows what is around the character.
+- **Mission editor with QR codes**: missions made in the editor can be [shared by QR code](#sharing-a-mission), read with a phone.
 - **Control**: ANALOG, or TANK, as on the PS1: left and right turn, up runs and down steps back.
 - **Camera**: NORMAL, or FOLLOW, which goes behind the character by itself.
 - **Vertical camera**: INVERTED or NORMAL.
@@ -64,8 +27,6 @@ In the menus, A accepts and B goes back. START skips cutscenes, movies and the b
 - **Difficulty, sound, volume, music and records**: same as in the original game.
 - **Vibration**: with the Jump Pack.
 - **Memory card**: saves and loads the game on the VMU. Autosave is on by default and saves after each mission.
-
-While playing, the screen of the VMU shows a map of what is around the character.
 
 ## Missions
 
